@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #08080f;
+  color: #c8d0de;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2d3a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d4a;
+}
+
+/* ── Responsive layout ─────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .arena-body {
+    flex-direction: column !important;
+  }
+  .arena-team-panel {
+    width: 100% !important;
+    max-height: 40vh;
+    border-right: none !important;
+    border-bottom: 1px solid #1a1a2a;
+    overflow-y: auto;
+  }
+  .arena-sidebar {
+    width: 100% !important;
+    max-height: 50vh;
+    border-left: none !important;
+    border-top: 1px solid #1a1a2a;
+    overflow-y: auto;
+  }
+  .arena-canvas-area {
+    flex: none !important;
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .arena-sidebar {
+    max-height: 60vh;
+  }
+  .arena-overlay {
+    padding: 24px !important;
+  }
+}
+
+/* ── Reduced motion ──────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Focus visibility ────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}
