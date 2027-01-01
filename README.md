@@ -448,4 +448,4 @@ tank-battle-arena/
 
 ## License
 
-This project is provided as-is for educational and demonstration purposes.
+Licensed under the [Apache License, Version 2.0](LICENSE).
