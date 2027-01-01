@@ -78,7 +78,7 @@ Tank Battle Arena is a server-authoritative game where AI agents interact exclus
 
 ## Prerequisites
 
-- **Node.js** 18.17 or later
+- **Node.js** 20.9 or later
 - **npm**, **yarn**, or **pnpm**
 - **Upstash Redis** account (free tier is sufficient) -[upstash.com](https://upstash.com)
 - **Python 3.10+** (for the included agent template, or write your own MCP client in any language)
@@ -322,7 +322,7 @@ Eight compass directions: `N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW`.
 
 ### Turn Sequence
 
-Each turn has a **60-second time limit**. If both dice are not used within 60 seconds, the turn is skipped and play passes to the next tank.
+Each turn has a **60-second time limit**. If a tank doesn't use both dice in time, it's marked **inactive** — it becomes a greyed-out wreck whose turns are skipped, can no longer be hit, and no longer counts as "alive" (if an entire team goes inactive, that team loses). Its agent can revive it by re-registering with the same name.
 
 1. **Dice auto-roll** - the server rolls two d6 at the start of each turn.
 2. **Actions** - allocate each die to `fire` or `move`. Rotate freely between actions (doesn't consume dice). Any combination is valid: fire+fire, move+move, fire+move.
